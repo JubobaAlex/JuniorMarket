@@ -4,6 +4,7 @@ import {
   Delete,
   Get,
   Post,
+  Patch,
   Res,
   UseGuards,
 } from '@nestjs/common';
@@ -17,6 +18,7 @@ import {
 import { AuthService } from './auth.service';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
+import { UpdateNameDto } from './dto/update-name.dto';
 import { JwtAuthGuard } from './guards/jwt-auth.guard';
 import { CurrentUser } from './decorators/current-user.decorator';
 
@@ -86,5 +88,27 @@ export class AuthController {
     });
 
     return { message: 'Выход выполнен успешно' };
+  }
+
+  @ApiBearerAuth('JWT-auth')
+  @UseGuards(JwtAuthGuard)
+  @ApiOperation({ summary: 'Обновить имя текущего пользователя' })
+  @Patch('me')
+  async updateMe(
+    @CurrentUser() user: { id: number },
+    @Body() dto: UpdateNameDto,
+    @Res({ passthrough: true }) response: Response,
+  ) {
+    const data = await this.authService.updateName(user.id, dto.name);
+
+    response.cookie('jwt', data.access_token, {
+      httpOnly: true,
+      secure: true,
+      sameSite: 'none',
+      path: '/',
+      maxAge: 7 * 24 * 60 * 60 * 1000,
+    });
+
+    return { user: data.user, message: 'Имя обновлено' };
   }
 }

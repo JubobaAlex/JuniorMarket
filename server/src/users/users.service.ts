@@ -38,4 +38,11 @@ export class UsersService {
     });
   });
 }
+
+async updateName(id: number, name: string): Promise<User> {
+  return this.prisma.user.update({
+    where: { id },
+    data: { name },
+  });
+}
 }

@@ -1,5 +1,4 @@
-
-import { Injectable, UnauthorizedException } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { PassportStrategy } from '@nestjs/passport';
 import { ExtractJwt, Strategy } from 'passport-jwt';
 import { Request } from 'express';
@@ -17,11 +16,12 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     });
   }
 
-  validate(payload: { sub: string; email: string; role: string }) {
+  validate(payload: { sub: string; email: string; name: string; role: string }) {
     return {
       sub: payload.sub,
       id: payload.sub,
       email: payload.email,
+      name: payload.name,
       role: payload.role,
     };
   }
