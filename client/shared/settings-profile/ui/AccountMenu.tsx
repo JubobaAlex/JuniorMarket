@@ -1,0 +1,61 @@
+'use client'
+
+import { useState, useEffect, useRef } from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
+import '../style/AccountMenu.css';
+
+export default function AccountMenu() {
+    const [isOpen, setIsOpen] = useState<boolean>(false)
+    const menuRef = useRef<HTMLDivElement>(null)
+
+    useEffect(() => {
+        const handleClickOutside = (event: MouseEvent) => {
+            if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+                setIsOpen(false);
+            }
+        };
+
+        if (isOpen) {
+            document.addEventListener('mousedown', handleClickOutside)
+        }
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside)
+        };
+    }, [isOpen]);
+
+    return (
+        <div className="settings-dropdown" ref={menuRef}>
+            <button 
+                className="settings-btn" 
+                onClick={() => setIsOpen(!isOpen)}
+                aria-label="Настройки"
+            >
+                <Image 
+                    src="/img/account-menu-icon.png" 
+                    height={50} 
+                    width={50} 
+                    alt="Настройки" 
+                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                />     
+            </button>
+
+            {isOpen && (
+                <div className="settings-menu">
+                    <Link
+                        href="/profile"
+                        onClick={() => setIsOpen(false)}
+                    >
+                        Профиль
+                    </Link>
+                    <Link 
+                        href="/settings" 
+                        onClick={() => setIsOpen(false)}
+                    >
+                        Настройки
+                    </Link>
+                </div>
+            )}
+        </div>
+    );
+}

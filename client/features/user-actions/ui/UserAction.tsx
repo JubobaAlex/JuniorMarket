@@ -5,6 +5,7 @@ import CartButton from "@/features/cart/ui/CartButton";
 import '../style/UserAction.css'
 import { useSelector } from "react-redux";
 import { RootState } from "@/app/store";
+import AccountMenu from "@/shared/settings-profile/ui/AccountMenu";
 
 export default function UserAction() {
     const user = useSelector(
@@ -18,6 +19,7 @@ export default function UserAction() {
                 <>
                     {user.role === 'SELLER' && <CreateProductButton /> } 
                     {user.role === 'BUYER' && <CartButton />}
+                    <AccountMenu  />
                 </>
             )}
         </div>

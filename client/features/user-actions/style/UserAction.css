@@ -1,7 +1,7 @@
 .container-user-action {
     display: flex;
     gap: 15px;
-    
+    align-items: center;
 }
 @media (max-width: 480px) {
     .container-user-action {
