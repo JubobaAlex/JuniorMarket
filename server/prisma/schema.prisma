@@ -11,12 +11,13 @@ model User {
   id        Int       @id @default(autoincrement())
   email     String    @unique
   password  String
-  name      String    @default("Пользователь")   // ← добавили
+  name      String    @default("Пользователь")
   role      Role      @default(BUYER)
   createdAt DateTime  @default(now())
 
-  products  Product[]
-  cart      Cart?
+  products        Product[]
+  cart            Cart?
+  recentlyViewed  RecentlyViewed[]
 }
 
 model Product {
@@ -29,8 +30,9 @@ model Product {
   updatedAt   DateTime   @updatedAt
   sellerId    Int
 
-  seller      User       @relation(fields: [sellerId], references: [id])
-  cartItems   CartItem[]
+  seller          User             @relation(fields: [sellerId], references: [id])
+  cartItems       CartItem[]
+  recentlyViewed  RecentlyViewed[]
 }
 
 model Cart {
@@ -53,6 +55,19 @@ model CartItem {
   product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
 
   @@unique([cartId, productId])
+}
+
+model RecentlyViewed {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  productId Int
+  viewedAt  DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+  @@index([userId, viewedAt(sort: Desc)])
 }
 
 enum Role {

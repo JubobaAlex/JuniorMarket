@@ -1,8 +1,4 @@
 {
   "/(page)/(home)/page": "app/(page)/(home)/page.js",
-  "/(page)/[id]/product/page": "app/(page)/[id]/product/page.js",
-  "/(page)/cart/page": "app/(page)/cart/page.js",
-  "/(page)/login/page": "app/(page)/login/page.js",
-  "/(page)/profile/page": "app/(page)/profile/page.js",
-  "/_not-found/page": "app/_not-found/page.js"
+  "/(page)/profile/page": "app/(page)/profile/page.js"
 }
