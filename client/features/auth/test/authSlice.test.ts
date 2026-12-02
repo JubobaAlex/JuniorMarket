@@ -5,6 +5,7 @@ const mockUser: authData = {
     email: 'test@mail.ru',
     password: 'test',
     role: 'BUYER',
+    name:'Пользователь'
 };
 
 describe('тестируем setUser', () => {

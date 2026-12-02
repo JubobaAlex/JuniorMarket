@@ -31,9 +31,8 @@ describe('handleLogin', () => {
     test('должен выбросить ошибку при неудачной авторизации', async () => {
         (global.fetch as jest.Mock).mockResolvedValue({
             ok: false,
-            json: async () => ({
-                message: 'Invalid credentials',
-            }),
+            status: 401,
+            json: async () => ({ message: 'Invalid credentials' }),
         });
 
         await expect(

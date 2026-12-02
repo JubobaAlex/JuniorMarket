@@ -1,18 +1,10 @@
 "use client";
 
-import {
-    useEffect,
-    useRef,
-} from "react";
-
+import { useEffect, useRef,} from "react";
 import { useSelector } from "react-redux";
-
 import { RootState } from "@/app/store";
-
 import ProductCard from "@/entities/ProductCard/ui/ProductCard";
-
 import useProductFeed from "../model/useProductFeed";
-
 import "../style/ProductFeed.css";
 import Loading from "@/shared/loading/ui/Loading";
 
@@ -31,13 +23,9 @@ export default function ProductFeed() {
         loadMore,
     } = useProductFeed(search);
 
-    const observerRef =
-        useRef<IntersectionObserver | null>(
-            null,
-        );
+    const observerRef = useRef<IntersectionObserver | null>(null);
 
-    const lastProductRef =
-        useRef<HTMLDivElement | null>(null);
+    const lastProductRef = useRef<HTMLDivElement | null>(null);
 
     useEffect(() => {
         if (isLoading) {

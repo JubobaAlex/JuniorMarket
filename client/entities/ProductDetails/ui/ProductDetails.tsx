@@ -8,6 +8,7 @@ import AddToCartButton from '@/features/add-to-cart/ui/AddToCartButton'
 import { productInterface } from '@/entities/ProductCard/types/productInterface'
 import Modal from '@/shared/Modal/ui/Modal'
 import Loading from '@/shared/loading/ui/Loading'
+import TrackView from '@/features/track-view/ui/TrackView'
 
 export default function ProductDetails() {
     const params = useParams()
@@ -60,6 +61,7 @@ export default function ProductDetails() {
                     <AddToCartButton product={product} />
                 </div>
             </div>
+            <TrackView productId={product.id} />
         </div>
     )
 }
