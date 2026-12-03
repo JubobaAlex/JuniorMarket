@@ -17,7 +17,6 @@ async function handleLogin(data:Pick<authData , 'email' | 'password'>) {
             }
             if(!response.ok) {
                  const error = await response.json();
-                    console.log(error);
                     throw new Error(JSON.stringify(error));
             }
             
