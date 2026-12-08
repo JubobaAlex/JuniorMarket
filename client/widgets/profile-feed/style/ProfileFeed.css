@@ -1,4 +1,12 @@
 .profile-feed {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+}
+
+.profile-feed-content {
+    width: 100%;
     display: flex;
-    margin: 10px;
+    flex-direction: column;
+    gap: 16px;
 }

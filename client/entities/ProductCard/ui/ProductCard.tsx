@@ -1,12 +1,13 @@
 'use client'
-import { productInterface } from "../types/productInterface"
 import Link from "next/link"
 import '../style/ProductCard.css'
 import AddToCartButton from "@/features/add-to-cart/ui/AddToCartButton"
+import { Product } from "@/widgets/cart-page/types/cartInterface"
 interface ProductCardProps {
-    product:productInterface
+    product:Product,
+    hideButton:boolean
 }
-export default function ProductCard({product}:ProductCardProps) {
+export default function ProductCard({product , hideButton}:ProductCardProps) {
     return (
         <div className="product-card-container">
             <Link href={`${product.id}/product`}>
@@ -15,7 +16,7 @@ export default function ProductCard({product}:ProductCardProps) {
             <p>{product.description}</p>
             <span>{product.price} ₽</span>
             </Link>
-            <AddToCartButton product={product}/>
+            {!hideButton && <AddToCartButton product={product}/>}
         </div>
     )
 }

@@ -1,11 +1,12 @@
 import '../style/AddToCartButton.css'
 import { useSelector } from 'react-redux';
-import { productInterface } from '@/entities/ProductCard/types/productInterface';
+
 import { RootState } from '@/app/store';
 import hadleCreateProductCart from '@/entities/ProductCard/model/handleCreateProductCart';
+import { Product } from '@/widgets/cart-page/types/cartInterface';
 
 interface ProductCardProps {
-    product:productInterface
+    product:Product
 }
 export default function AddToCartButton({product}:ProductCardProps) {
    
@@ -13,7 +14,7 @@ export default function AddToCartButton({product}:ProductCardProps) {
         (state: RootState) => state.auth.user
     );
 
-    function sendProductData(data:productInterface) {
+    function sendProductData(data:Product) {
         const dataObject = {
             "productId": data.id,
             "quantity": 1

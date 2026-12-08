@@ -264,8 +264,20 @@
     visibility: visible;
   }
 
+  .absolute {
+    position: absolute;
+  }
+
+  .relative {
+    position: relative;
+  }
+
   .flex {
     display: flex;
+  }
+
+  .grid {
+    display: grid;
   }
 
   .h-full {
@@ -274,6 +286,10 @@
 
   .min-h-full {
     min-height: 100%;
+  }
+
+  .resize {
+    resize: both;
   }
 
   .flex-col {

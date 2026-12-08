@@ -118,9 +118,8 @@ export default function ProductFeed() {
                                     }
                                 >
                                     <ProductCard
-                                        product={
-                                            product
-                                        }
+                                        product={product}
+                                        hideButton={false}
                                     />
                                 </div>
                             );
@@ -130,6 +129,7 @@ export default function ProductFeed() {
                             <ProductCard
                                 key={product.id}
                                 product={product}
+                                hideButton={false}
                             />
                         );
                     },
