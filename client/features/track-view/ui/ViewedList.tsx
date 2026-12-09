@@ -1,17 +1,21 @@
 'use client'
 
-import { useEffect, useState } from "react"
+import { useEffect, useState, useCallback } from "react"
 import handleGetViewed from "../model/handleGetViewed"
 import { CartItem } from "@/widgets/cart-page/types/cartInterface"
 import Loading from "@/shared/loading/ui/Loading"
 import ProductHistorySlider from "@/widgets/product-history-slider/ui/ProductHistorySlider"
+import Modal from "@/shared/Modal/ui/Modal"
 
 export default function ViewedList() {
   const [error, setError] = useState<null | Error>(null)
   const [isLoading, setIsLoading] = useState<boolean>(false)
   const [product, setProduct] = useState<CartItem[]>([])
+  const [modalOpen, setModalOpen] = useState<boolean>(false)
 
-  useEffect(() => {
+   const loadViewed = useCallback(() => {
+    setModalOpen(true)
+    setError(null)
     setIsLoading(true)
     handleGetViewed()
       .then((res) => setProduct(res))
@@ -19,7 +23,21 @@ export default function ViewedList() {
       .finally(() => setIsLoading(false))
   }, [])
 
-  if (error) return <div>Ошибка загрузки истории</div>
+  useEffect(() => {
+    loadViewed()
+  }, [loadViewed])
+
+  if (error && modalOpen) return <Modal 
+                      title="Ошибка,не получилось загрузить историю" 
+                      description={`${error.message}`} 
+                      onClose={() => {
+                        setModalOpen(false)
+                        loadViewed()
+                      }} 
+                      onConfirm={() => setModalOpen(false)} 
+                      cancelText="Повторить попытку" 
+                      confirmText="Закрыть"
+                    />
 
   return (
     <div style={{ marginTop: '20px', width: '100%' }}>
