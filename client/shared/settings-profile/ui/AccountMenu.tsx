@@ -2,12 +2,15 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import { RootState } from '@/app/store';
+import { useSelector } from 'react-redux';
 import Image from 'next/image';
 import '../style/AccountMenu.css';
 
 export default function AccountMenu() {
     const [isOpen, setIsOpen] = useState<boolean>(false)
     const menuRef = useRef<HTMLDivElement>(null)
+    const user = useSelector((state: RootState) => state.auth.user)
 
     useEffect(() => {
         const handleClickOutside = (event: MouseEvent) => {
@@ -54,6 +57,14 @@ export default function AccountMenu() {
                     >
                         Настройки
                     </Link>
+                    {user?.role === 'SELLER' && (
+                        <Link 
+                            href="/personalAccount" 
+                            onClick={() => setIsOpen(false)}
+                        >
+                            Мои созданные товары
+                        </Link>
+                    )}       
                 </div>
             )}
         </div>

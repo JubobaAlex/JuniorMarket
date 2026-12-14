@@ -13,10 +13,6 @@ export default function ProfileFeed() {
                 </div>
 
                 <ViewedList />
-
-                <div>
-                    {/* компонент для продавцов */}
-                </div>
             </div>
         </div>
     )

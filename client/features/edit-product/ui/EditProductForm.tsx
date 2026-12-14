@@ -2,13 +2,14 @@
 
 import { RootState } from "@/app/store"
 import ErrorPage from "@/widgets/errorPage/ui/ErrorPage";
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, use, useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { useRouter } from "next/navigation";
 import { formDataInterface } from "@/features/create-product/types/formDataInterface";
 import handleFetchProduct from "../model/handleFetchProduct";
 import handlePatchProduct from "../model/handlePatchProduct";
 import '@/features/create-product/style/CreateProductForm.css'
+import Loading from "@/shared/loading/ui/Loading";
 
 interface Props {
     productId: number;
@@ -16,19 +17,18 @@ interface Props {
 
 export default function EditProductForm({ productId }: Props) {
     const [formData, setFormData] = useState<formDataInterface>({
+        sellerId:0,
         title: '',
         imageUrl: '',
         description: '',
         price: 0
-    });
-
+    })
     const [isLoading, setIsLoading] = useState<boolean>(false)
     const [isFetching, setIsFetching] = useState<boolean>(true)
     const [error, setError] = useState<null | string>(null)
 
     const user = useSelector((state: RootState) => state.auth.user)
     const router = useRouter()
-
     useEffect(() => {
         let cancelled = false;
 
@@ -36,19 +36,23 @@ export default function EditProductForm({ productId }: Props) {
             try {
                 setIsFetching(true)
                 const data = await handleFetchProduct(productId)
-                if (!cancelled) setFormData(data)
+                if (cancelled) return
+                if (!user || user.id !== data.sellerId) {
+                    router.push('/')
+                    return
+                }
+                setFormData(data)
             } catch (err) {
-                if (cancelled) return;
+                if (cancelled) return
                 if (err instanceof Error) setError(err.message)
                 else setError('Произошла неизвестная ошибка')
             } finally {
                 if (!cancelled) setIsFetching(false)
             }
         }
-
         load()
         return () => { cancelled = true; }
-    }, [productId])
+}, [productId, user])
 
     function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
         const { name, value } = e.target
@@ -83,6 +87,7 @@ export default function EditProductForm({ productId }: Props) {
         try {
             setIsLoading(true)
             await handlePatchProduct(productId, {
+                sellerId:formData.sellerId,
                 title: formData.title,
                 imageUrl: formData.imageUrl,
                 description: formData.description,
@@ -102,16 +107,7 @@ export default function EditProductForm({ productId }: Props) {
         }
     }
 
-    if (!user || user.role !== 'SELLER') {
-        return (
-            <ErrorPage title="Авторизуйтесь как продавец, чтобы редактировать товары" />
-        )
-    }
-
-    if (isFetching) {
-        return <div className="create-product">Загрузка...</div>
-    }
-
+    if (isFetching) return <Loading centered overlay size={30}/>
     return (
         <div className="create-product">
             <form className="create-product__form" onSubmit={handleSubmit}>
