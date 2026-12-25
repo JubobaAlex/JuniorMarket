@@ -1,0 +1,87 @@
+.container-settings-form {
+    flex: 1;
+    color: #e6e6e6;
+    padding: 20px;
+}
+
+.card-title-settings-form {
+    font-size: 20px;
+}
+
+.card-sub-settings-form {
+    color: #9a9a9a;
+    padding: 0 10px 10px 0;
+}
+
+.form-settings-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 480px;
+}
+
+.form-settings-form label {
+    font-size: 13px;
+    color: #b5b5b5;
+    font-weight: 500;
+}
+
+.form-settings-form input {
+    width: 100%;
+    padding: 10px 12px;
+    color: #ffffff;
+    background-color: #1a1a1a;
+    border: 1px solid #2e2e2e;
+    border-radius: 6px;
+}
+
+.field-settings-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.actions-settings-form {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.btn {
+    width: 150px;
+    height: 50px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.btn-danger {
+    background-color: #e5484d;
+    color: #ffffff;
+}
+
+.btn-primary {
+    background-color: #f97316;
+    color: #ffffff;
+}
+.btn-primary:hover {
+    background: #ea580c;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(249, 115, 22, 0.4);
+}
+
+.btn-danger:hover {
+     background: #e7474d;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(209, 26, 26, 0.4);
+}
+
+@media (max-width: 600px) {
+    .actions-settings-form {
+        display: flex;
+        justify-content: center;
+    }
+}

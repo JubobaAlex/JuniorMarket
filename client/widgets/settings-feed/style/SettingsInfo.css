@@ -1,0 +1,24 @@
+.container-info-settings {
+    flex:0;
+    border-right: 0.1px solid #2e2e2e;
+    height: auto;
+    padding: 20px;
+}
+
+
+.container-action-settings-info-btn button {
+    cursor: pointer;
+}
+.container-action-settings-info-btn button:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    .container-info-settings {
+        border-right: none;
+    }
+    .container-action-settings-info {
+        display: flex;
+        border-bottom: 1px solid #2e2e2e;
+    }
+}

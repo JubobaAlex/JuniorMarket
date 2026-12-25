@@ -1,6 +1,6 @@
 {
   "/(page)/(home)/page": "app/(page)/(home)/page.js",
-  "/(page)/login/page": "app/(page)/login/page.js",
-  "/(page)/settings/page": "app/(page)/settings/page.js",
-  "/_not-found/page": "app/_not-found/page.js"
+  "/(page)/[id]/product/page": "app/(page)/[id]/product/page.js",
+  "/(page)/profile/page": "app/(page)/profile/page.js",
+  "/(page)/settings/page": "app/(page)/settings/page.js"
 }

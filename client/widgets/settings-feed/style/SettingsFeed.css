@@ -1,0 +1,15 @@
+.container-feed-settings {
+    display: flex;
+    height: 100vh;   
+    gap: 20px;
+}
+
+@media (max-width: 600px) {
+    .container-feed-settings {
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+        gap: 12px;
+        padding: 12px;
+    }
+}
