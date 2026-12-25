@@ -7,11 +7,11 @@ import {
     useState,
 } from "react";
 
-import { productInterface } from "@/entities/ProductCard/types/productInterface";
+import type { Product } from "@/widgets/cart-page/types/cartInterface";
 import getProducts from "@/entities/ProductCard/api/getProducts";
 
 export default function useProductFeed(search = "") {
-    const [products, setProducts] = useState<productInterface[]>([]);
+    const [products, setProducts] = useState<Product[]>([]);
     const [page, setPage] = useState(1);
 
     const [isLoading, setIsLoading] = useState(true);
