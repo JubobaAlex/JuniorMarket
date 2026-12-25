@@ -40,6 +40,9 @@ Fullstack marketplace приложение, разработанное на **Ne
 * Регистрация
 * Авторизация
 * Выход из аккаунта
+* Изменение пароля
+* Изменение почты
+* Изменение имя
 * Удаление аккаунта
 * Получение текущего пользователя
 * JWT-аутентификация
@@ -53,6 +56,7 @@ Fullstack marketplace приложение, разработанное на **Ne
 * Удаление товара
 * Поиск товаров
 * Infinite Scroll
+* Сохранение историй просмотренных товаров
 
 ### Корзина
 
@@ -64,6 +68,7 @@ Fullstack marketplace приложение, разработанное на **Ne
 
 ### Профиль
 
+* Просмотр просмотренных товаров
 * Просмотр профиля пользователя
 * Информация о пользователе
 
@@ -83,6 +88,7 @@ Fullstack marketplace приложение, разработанное на **Ne
 POST /auth/register
 POST /auth/login
 GET  /auth/me
+PUTCH /auth/me
 POST /auth/logout
 ```
 
@@ -103,6 +109,19 @@ GET    /cart
 POST   /cart/items
 PATCH  /cart/items/:productId
 DELETE /cart/items/:productId
+```
+
+### Viewed
+
+```text
+GET    /viewed
+POST   /viewed/batch
+```
+
+### Users
+
+```text
+GET    /users
 ```
 
 ## Локальный запуск
