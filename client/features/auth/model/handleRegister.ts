@@ -1,6 +1,7 @@
 import { authData } from "../types/authData";
+type RegisterData = Pick<authData, 'email' | 'password' | 'role'>;
 
-async function handleRegister(data: authData) {
+async function handleRegister(data: RegisterData) {
     const response = await fetch(
         `${process.env.NEXT_PUBLIC_API_URL}/auth/register`,
         {
