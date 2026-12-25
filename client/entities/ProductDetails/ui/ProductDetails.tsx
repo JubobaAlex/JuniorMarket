@@ -5,14 +5,14 @@ import '../style/ProductDetails.css'
 import { useEffect, useState } from 'react'
 import handleGetProduct from '@/features/create-product/model/handleGetProduct'
 import AddToCartButton from '@/features/add-to-cart/ui/AddToCartButton'
-import { productInterface } from '@/entities/ProductCard/types/productInterface'
+import type { Product } from '@/widgets/cart-page/types/cartInterface'
 import Modal from '@/shared/Modal/ui/Modal'
 import Loading from '@/shared/loading/ui/Loading'
 import TrackView from '@/features/track-view/ui/TrackView'
 
 export default function ProductDetails() {
     const params = useParams()
-    const [product, setProduct] = useState<productInterface | null>(null)
+    const [product, setProduct] = useState<Product | null>(null)
     const [isLoading , setIsLoading] = useState<boolean>(true)
     const [error , setError] = useState<Error | null>(null)
     const [isErrorModalOpen, setIsErrorModalOpen] = useState(true)

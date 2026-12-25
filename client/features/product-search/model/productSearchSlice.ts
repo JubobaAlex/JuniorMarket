@@ -1,8 +1,8 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { productInterface } from '@/entities/ProductCard/types/productInterface';
+import type { Product } from '@/widgets/cart-page/types/cartInterface';
 
 interface ProductSearchState {
-    products: productInterface[];
+    products: Product[];
     search: string;
     page: number;
     hasMore: boolean;
@@ -36,14 +36,14 @@ const productSearchSlice = createSlice({
 
         setProducts(
             state,
-            action: PayloadAction<productInterface[]>,
+            action: PayloadAction<Product[]>,
         ) {
             state.products = action.payload;
         },
 
         addProducts(
             state,
-            action: PayloadAction<productInterface[]>,
+            action: PayloadAction<Product[]>,
         ) {
             state.products.push(...action.payload);
         },

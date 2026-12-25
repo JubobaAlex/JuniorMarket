@@ -9,21 +9,21 @@ import productSearchSlice, {
     setError,
     clearSearch,
 } from '../model/productSearchSlice'
-import { productInterface } from '@/entities/ProductCard/types/productInterface';
+import type { Product } from '@/widgets/cart-page/types/cartInterface';
 
 describe('productSearchSlice', () => {
-    const mockProduct: productInterface = {
+    const mockProduct: Product = {
         id: 1,
         title: 'iPhone 15',
         imageUrl: 'https://example.com/image.jpg',
         description: 'Новый iPhone',
-        price: 79990,
+        price: "79990",
         sellerId: 1,
         createdAt: '2024-01-01T00:00:00.000Z',
         updatedAt: '2024-01-01T00:00:00.000Z',
     };
 
-    const mockProducts: productInterface[] = [mockProduct];
+    const mockProducts: Product[] = [mockProduct];
 
     describe('reducers', () => {
         test('setSearch должен обновить строку поиска', () => {
@@ -62,12 +62,12 @@ describe('productSearchSlice', () => {
         });
 
         test('addProducts должен добавить товары в конец списка', () => {
-            const existingProduct: productInterface = {
+            const existingProduct: Product = {
                 id: 1,
                 title: 'iPhone 14',
                 imageUrl: 'https://example.com/iphone14.jpg',
                 description: 'iPhone 14',
-                price: 69990,
+                price: "69990",
                 sellerId: 1,
                 createdAt: '2024-01-01T00:00:00.000Z',
                 updatedAt: '2024-01-01T00:00:00.000Z',
@@ -83,12 +83,12 @@ describe('productSearchSlice', () => {
                 error: null,
             };
 
-            const newProduct: productInterface = {
+            const newProduct: Product = {
                 id: 2,
                 title: 'iPhone 15',
                 imageUrl: 'https://example.com/iphone15.jpg',
                 description: 'iPhone 15',
-                price: 79990,
+                price: "79990",
                 sellerId: 1,
                 createdAt: '2024-01-02T00:00:00.000Z',
                 updatedAt: '2024-01-02T00:00:00.000Z',
