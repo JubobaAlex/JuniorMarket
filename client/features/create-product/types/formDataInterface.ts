@@ -1,5 +1,5 @@
 export interface formDataInterface {
-    sellerId:number,
+    sellerId?:number,
     title: string,
     imageUrl: string,
     description: string,
