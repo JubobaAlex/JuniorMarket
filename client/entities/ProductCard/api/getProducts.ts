@@ -1,4 +1,4 @@
-import { productInterface } from "../types/productInterface";
+import type { Product } from "@/widgets/cart-page/types/cartInterface";
 interface GetProductsParams {
     page?: number;
     limit?: number;
@@ -8,7 +8,7 @@ interface GetProductsParams {
 }
 
 interface ProductsResponse {
-    products: productInterface[];
+    products: Product[];
     pagination: {
         total: number;
         page: number;

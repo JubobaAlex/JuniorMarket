@@ -3,6 +3,7 @@ import '../style/ProfileFeed.css'
 import { useSelector } from "react-redux";
 import { RootState } from "@/app/store";
 import ViewedList from '@/features/track-view/ui/ViewedList';
+
 export default function ProfileFeed() {
     const user = useSelector((state: RootState) => state.auth.user);
     return (
