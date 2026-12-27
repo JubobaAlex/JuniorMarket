@@ -14,11 +14,16 @@
 }
 
 @media (max-width: 600px) {
+    .container-action-settings-info h2 {
+        display: none;
+    }
     .container-info-settings {
         border-right: none;
     }
     .container-action-settings-info {
+        gap: 20px;
         display: flex;
+        justify-content: center;
         border-bottom: 1px solid #2e2e2e;
     }
 }
