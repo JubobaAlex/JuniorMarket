@@ -51,12 +51,6 @@ export default function AccountMenu() {
                     >
                         Профиль
                     </Link>
-                    <Link 
-                        href="/settings" 
-                        onClick={() => setIsOpen(false)}
-                    >
-                        Настройки
-                    </Link>
                     {user?.role === 'SELLER' && (
                         <Link 
                             href="/personalAccount" 
@@ -64,7 +58,22 @@ export default function AccountMenu() {
                         >
                             Мои созданные товары
                         </Link>
-                    )}       
+                    )}
+                    {user?.role === 'BUYER' && (
+                        <Link 
+                            href="/cart" 
+                            onClick={() => setIsOpen(false)}
+                        >
+                            Моя корзина
+                        </Link>
+                    )} 
+
+                     <Link 
+                        href="/settings" 
+                        onClick={() => setIsOpen(false)}
+                    >
+                        Настройки
+                    </Link>       
                 </div>
             )}
         </div>

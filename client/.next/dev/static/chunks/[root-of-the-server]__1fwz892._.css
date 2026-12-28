@@ -397,18 +397,6 @@
 @layer components;
 
 @layer utilities {
-  .visible {
-    visibility: visible;
-  }
-
-  .absolute {
-    position: absolute;
-  }
-
-  .relative {
-    position: relative;
-  }
-
   .flex {
     display: flex;
   }
@@ -423,10 +411,6 @@
 
   .min-h-full {
     min-height: 100%;
-  }
-
-  .resize {
-    resize: both;
   }
 
   .flex-col {
