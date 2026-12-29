@@ -1,0 +1,49 @@
+.history-feed {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 16px;
+    box-sizing: border-box;
+}
+
+.history-feed-title {
+    display: block;
+    font-size: 22px;
+    line-height: 28px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+.history-feed-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 16px;
+    justify-content: center;
+}
+
+.history-feed-empty {
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    font-size: 16px;
+    color: #666;
+    padding: 40px 16px;
+}
+
+@media (min-width: 641px) {
+    .history-feed {
+        padding: 32px 24px;
+    }
+
+    .history-feed-title {
+        font-size: 26px;
+        line-height: 32px;
+        margin-bottom: 20px;
+        text-align: left;
+    }
+
+    .history-feed-grid {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 20px;
+    }
+}

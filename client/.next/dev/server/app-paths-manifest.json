@@ -3,7 +3,7 @@
   "/(page)/[id]/edit/page": "app/(page)/[id]/edit/page.js",
   "/(page)/[id]/product/page": "app/(page)/[id]/product/page.js",
   "/(page)/cart/page": "app/(page)/cart/page.js",
-  "/(page)/create/page": "app/(page)/create/page.js",
+  "/(page)/history/page": "app/(page)/history/page.js",
   "/(page)/profile/page": "app/(page)/profile/page.js",
   "/(page)/settings/page": "app/(page)/settings/page.js"
 }
