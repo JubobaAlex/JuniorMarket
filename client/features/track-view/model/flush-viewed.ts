@@ -1,6 +1,6 @@
 import { store } from "@/app/store";
 import { clearQueue,restoreQueue } from "./viewed-slice";
-
+import { fetchProductHistory } from "./viewed-slice";
 const FLUSH_DELAY_MS = 5000;
 const URL_API = process.env.NEXT_PUBLIC_API_URL
 
@@ -27,6 +27,10 @@ export async function flushViewed() {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ productIds: ids }),
         })
+        if (response.ok) {
+            store.dispatch(clearQueue())
+            store.dispatch(fetchProductHistory() as any)
+        }
      } catch(err) {
          store.dispatch(restoreQueue(ids));
      }

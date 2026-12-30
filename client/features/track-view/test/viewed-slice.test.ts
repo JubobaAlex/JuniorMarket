@@ -3,6 +3,7 @@ import {
     pushViewed,
     clearQueue,
     restoreQueue,
+    fetchProductHistory,
     ViewedState,
 } from '../model/viewed-slice';
 
@@ -13,13 +14,16 @@ describe('viewedSlice', () => {
         initialState = {
             queue: [],
             lastSent: {},
+            historyProduct: [],
+            error: null,
+            loading: false,
         };
     });
 
     afterEach(() => {
         jest.restoreAllMocks();
     });
-    
+
     describe('initial state', () => {
         test('возвращает начальное состояние при @@INIT', () => {
             expect(viewedReducer(undefined, { type: '@@INIT' })).toEqual(initialState);
@@ -86,6 +90,7 @@ describe('viewedSlice', () => {
             expect(prev).not.toBe(next);
         });
     });
+
     describe('clearQueue', () => {
         test('очищает очередь', () => {
             let state = viewedReducer(initialState, pushViewed(1));
@@ -156,6 +161,55 @@ describe('viewedSlice', () => {
 
             expect(prev.queue).toEqual([1]);
             expect(next.queue).toEqual([1, 2, 3]);
+        });
+    });
+
+    describe('fetchProductHistory', () => {
+        test('pending ставит loading=true и сбрасывает error', () => {
+            const state = viewedReducer(
+                initialState,
+                fetchProductHistory.pending('req', undefined)
+            );
+
+            expect(state.loading).toBe(true);
+            expect(state.error).toBeNull();
+        });
+
+        test('fulfilled сохраняет товары и выключает loading', () => {
+            const products = [{ productId: 1 } as any];
+
+            const state = viewedReducer(
+                initialState,
+                fetchProductHistory.fulfilled(products, 'req', undefined)
+            );
+
+            expect(state.historyProduct).toEqual(products);
+            expect(state.loading).toBe(false);
+        });
+
+        test('rejected сохраняет ошибку и выключает loading', () => {
+            const error = new Error('Ошибка');
+            const payload = { message: 'Ошибка' };
+
+            const state = viewedReducer(
+                initialState,
+                fetchProductHistory.rejected(error, 'req', undefined, payload)
+            );
+
+            expect(state.error).toEqual(payload);
+            expect(state.loading).toBe(false);
+        });
+
+        test('rejected без payload подставляет fallback', () => {
+            const error = new Error('Ошибка');
+
+            const state = viewedReducer(
+                initialState,
+                fetchProductHistory.rejected(error, 'req', undefined, undefined)
+            );
+
+            expect(state.error).toEqual({ message: 'Ошибка' });
+            expect(state.loading).toBe(false);
         });
     });
 });

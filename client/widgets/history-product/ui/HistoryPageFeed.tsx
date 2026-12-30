@@ -1,51 +1,49 @@
 'use client'
 
 import ProductCard from "@/entities/ProductCard/ui/ProductCard"
-import handleGetViewed from "@/features/track-view/model/handleGetViewed"
-import { ViewedProduct } from "@/features/track-view/types/ViewedProduct"
-import { useEffect, useState } from "react"
 import '../style/HistoryPageFeed.css'
+import { useDispatch, useSelector } from "react-redux"
+import { AppDispatch, RootState } from "@/app/store"
+import Loading from "@/shared/loading/ui/Loading"
+import Modal from "@/shared/Modal/ui/Modal"
+import { useRouter } from "next/navigation"
+import { clearError, fetchProductHistory } from "@/features/track-view/model/viewed-slice"
+import { useEffect } from "react"
 
 export default function HistoryPageFeed() {
-    const [products, setProducts] = useState<ViewedProduct[]>([])
-    const [error, setError] = useState<null | Error>(null)
-    const [isLoading, setIsLoading] = useState<boolean>(false)
+    const viewed  = useSelector((state: RootState) => state.viewed);
+    const router = useRouter()
+    const dispatch = useDispatch<AppDispatch>()
 
     useEffect(() => {
-        async function getHistory() {
-            try {
-                setIsLoading(true)
-                const result = await handleGetViewed()
-                setProducts(result)
-            }
-            catch (err) {
-                if(err instanceof Error) {
-                    setError(err)
-                }
-            }
-            finally {
-                setIsLoading(false)
-            }
+        return () => {
+            dispatch(clearError())
         }
-
-        getHistory()
-    }, [])
-
-    if (process.env.NODE_ENV === 'development') console.log(products)
-
+    },[dispatch])
+    if (process.env.NODE_ENV === 'development') console.log(viewed.historyProduct)
+    
+    if(viewed.loading) return <Loading centered overlay/>
+    if(viewed.error) return <Modal
+                                title="Ошибка"
+                                description={viewed.error.message}
+                                cancelText="Назад на главную"
+                                confirmText="Повторить попытку"
+                                onClose={() => router.push('/')}
+                                onConfirm={() => dispatch(fetchProductHistory() as any)}
+                             />
     return (
         <div className="history-feed">
             <span className="history-feed-title">Ваша история просмотров товаров</span>
 
-            {!isLoading && !error && products.length === 0 && (
+            {!viewed.loading && !viewed.error && viewed.historyProduct.length === 0 && (
                 <div className="history-feed-empty">
                     Вы ещё не просматривали товары
                 </div>
             )}
 
-            {!isLoading && !error && products.length > 0 && (
+            {viewed.historyProduct.length > 0 && (
                 <div className="history-feed-grid">
-                    {products.map((product) => (
+                    {viewed.historyProduct.map((product) => (
                         <ProductCard
                             key={product.productId}
                             product={product.product}

@@ -1,5 +1,5 @@
 import { store } from "@/app/store";
-import { restoreQueue } from "../model/viewed-slice";
+import { restoreQueue, clearQueue, fetchProductHistory } from "../model/viewed-slice";
 import { flushViewed, scheduleFlush } from "../model/flush-viewed";
 
 jest.mock(
@@ -18,6 +18,8 @@ jest.mock("../model/viewed-slice", () => ({
         type: "viewed/restoreQueue",
         payload: ids,
     })),
+    clearQueue: jest.fn(() => ({ type: "viewed/clearQueue" })),
+    fetchProductHistory: jest.fn(() => ({ type: "viewed/fetchProductHistory" })),
 }));
 
 const mockStore = store as unknown as {
@@ -25,6 +27,8 @@ const mockStore = store as unknown as {
     dispatch: jest.Mock;
 };
 const mockRestoreQueue = restoreQueue as unknown as jest.Mock;
+const mockClearQueue = clearQueue as unknown as jest.Mock;
+const mockFetchProductHistory = fetchProductHistory as unknown as jest.Mock;
 
 const FLUSH_DELAY_MS = 5000;
 
@@ -38,6 +42,8 @@ describe("flushViewed", () => {
         mockStore.getState.mockReturnValue({ viewed: { queue: [], lastSent: {} } });
         mockStore.dispatch.mockClear();
         mockRestoreQueue.mockClear();
+        mockClearQueue.mockClear();
+        mockFetchProductHistory.mockClear();
     });
 
     afterEach(() => {
@@ -70,7 +76,19 @@ describe("flushViewed", () => {
 
         await flushViewed();
 
-        expect(mockStore.dispatch).not.toHaveBeenCalled();
+        expect(mockRestoreQueue).not.toHaveBeenCalled();
+        expect(mockStore.dispatch).not.toHaveBeenCalledWith(
+            expect.objectContaining({ type: "viewed/restoreQueue" })
+        );
+    });
+
+    test("диспатчит clearQueue и fetchProductHistory при успехе", async () => {
+        mockStore.getState.mockReturnValue({ viewed: { queue: [1, 2], lastSent: {} } });
+
+        await flushViewed();
+
+        expect(mockStore.dispatch).toHaveBeenCalledWith({ type: "viewed/clearQueue" });
+        expect(mockStore.dispatch).toHaveBeenCalledWith({ type: "viewed/fetchProductHistory" });
     });
 
     test("диспатчит restoreQueue при сетевой ошибке", async () => {
@@ -92,7 +110,7 @@ describe("flushViewed", () => {
 
         await flushViewed();
 
-        expect(mockStore.dispatch).not.toHaveBeenCalled();
+        expect(mockRestoreQueue).not.toHaveBeenCalled();
     });
 });
 
