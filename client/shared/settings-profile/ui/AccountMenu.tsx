@@ -2,16 +2,17 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { RootState } from '@/app/store';
-import { useSelector } from 'react-redux';
+import { AppDispatch, RootState } from '@/app/store';
+import { useDispatch, useSelector } from 'react-redux';
 import Image from 'next/image';
 import '../style/AccountMenu.css';
+import { handleLogout } from '@/features/auth/model/handleLogout';
 
 export default function AccountMenu() {
     const [isOpen, setIsOpen] = useState<boolean>(false)
     const menuRef = useRef<HTMLDivElement>(null)
     const user = useSelector((state: RootState) => state.auth.user)
-
+    const dispatch = useDispatch<AppDispatch>()
     useEffect(() => {
         const handleClickOutside = (event: MouseEvent) => {
             if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
@@ -73,7 +74,14 @@ export default function AccountMenu() {
                         onClick={() => setIsOpen(false)}
                     >
                         Настройки
-                    </Link>       
+                    </Link>
+                    <button
+                        type="button"
+                        className="settings-menu-logout"
+                        onClick={() => handleLogout(dispatch)}
+                    >
+                        Выйти с аккаунта
+                    </button>       
                 </div>
             )}
         </div>

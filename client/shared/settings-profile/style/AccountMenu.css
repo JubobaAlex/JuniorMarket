@@ -16,18 +16,7 @@
     justify-content: center;
     transition: background 0.2s ease;
 }
-.settings-menu a {
-    display: block;
-    padding: 10px 16px;
-    color: #fff;
-    text-decoration: none;
-    font-size: 16px;
-    transition: background 0.2s ease;
-}
 
-.settings-menu a:hover {
-    background: #333;
-}
 .settings-btn:hover {
     background: #c2410c;
     transform: scale(1.05);
@@ -50,15 +39,34 @@
     z-index: 100;
 }
 
-.settings-link .profile-link {
+.settings-menu a,
+.settings-menu button {
     display: block;
     padding: 10px 16px;
     color: #fff;
     text-decoration: none;
     font-size: 16px;
     transition: background 0.2s ease;
+    background: none;
+    border: none;
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
 }
 
-.settings-link:hover {
+.settings-menu a:hover,
+.settings-menu button:hover {
     background: #333;
+}
+
+.settings-menu .settings-menu-logout {
+    color: #ef4444;
+     border-top: 1px solid #333;
+    margin-top: 4px;
+    padding-top: 12px;
+}
+
+.settings-menu .settings-menu-logout:hover {
+    background: rgba(239, 68, 68, 0.15);
+    color: #f87171;
 }
